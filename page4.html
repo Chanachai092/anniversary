@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Our Memories</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#ff9a9e,#fad0c4);
+background-size:400% 400%;
+animation:bgMove 10s infinite alternate;
+color:white;
+text-align:center;
+padding:40px;
+overflow-x:hidden;
+}
+
+@keyframes bgMove{
+0%{background-position:left}
+100%{background-position:right}
+}
+
+/* กล่องหลัก */
+
+.card{
+background:rgba(255,255,255,0.15);
+padding:30px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+max-width:900px;
+margin:auto;
+}
+
+/* หัวข้อ */
+
+h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+/* คำอธิบาย */
+
+p{
+font-size:18px;
+margin-bottom:30px;
+}
+
+/* gallery */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+}
+
+.gallery img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:15px;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+.gallery img:hover{
+transform:scale(1.08);
+}
+
+/* ดูรูปใหญ่ */
+
+.viewer{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:999;
+}
+
+.viewer img{
+max-width:90%;
+max-height:90%;
+border-radius:20px;
+}
+
+/* ปุ่ม */
+
+.buttons{
+margin-top:30px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+margin:6px;
+background:#ff4d6d;
+color:white;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff1e4d;
+}
+
+/* หัวใจ */
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:float 7s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-110vh);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>📸 Our Memories 📸</h1>
+
+<p>
+ทุกภาพมีเรื่องราวและช่วงเวลาดี ๆ อยู่ในนั้น ❤️
+</p>
+
+<div class="gallery">
+
+<img src="images/pic1.jpg">
+<img src="images/pic2.jpg">
+<img src="images/pic3.jpg">
+<img src="images/pic4.jpg">
+<img src="images/pic5.jpg">
+<img src="images/pic6.jpg">
+<img src="images/pic7.jpg">
+<img src="images/pic8.jpg">
+<img src="images/pic9.jpg">
+<img src="images/pic10.jpg">
+<img src="images/pic11.jpg">
+<img src="images/pic12.jpg">
+
+</div>
+
+<div class="buttons">
+
+<button onclick="window.location.href='page3.html'">
+⬅ กลับ
+</button>
+
+<button onclick="window.location.href='index.html'">
+🏠 หน้าแรก
+</button>
+
+</div>
+
+</div>
+
+<div class="viewer" id="viewer">
+<img id="viewImg">
+</div>
+
+<script>
+
+/* กดดูรูปใหญ่ */
+
+const imgs=document.querySelectorAll(".gallery img")
+const viewer=document.getElementById("viewer")
+const viewImg=document.getElementById("viewImg")
+
+imgs.forEach(img=>{
+img.onclick=()=>{
+viewer.style.display="flex"
+viewImg.src=img.src
+}
+})
+
+viewer.onclick=()=>{
+viewer.style.display="none"
+}
+
+/* หัวใจลอย */
+
+setInterval(()=>{
+
+const heart=document.createElement("div")
+
+heart.className="heart"
+heart.innerHTML="❤️"
+heart.style.left=Math.random()*100+"vw"
+heart.style.fontSize=(Math.random()*20+10)+"px"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},7000)
+
+},400)
+
+</script>
+
+</body>
+</html>

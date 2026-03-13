@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Our Anniversary</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+overflow:hidden;
+}
+
+/* พื้นหลังเคลื่อนไหว */
+
+.background{
+position:absolute;
+width:100%;
+height:100%;
+background:linear-gradient(270deg,#ff758c,#ff7eb3,#ff9a9e,#fad0c4);
+background-size:600% 600%;
+animation:bgMove 15s infinite;
+z-index:-1;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+/* กล่อง */
+
+.container{
+background:rgba(255,255,255,0.15);
+padding:40px;
+border-radius:20px;
+text-align:center;
+backdrop-filter:blur(10px);
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+width:420px;
+animation:fadeIn 2s;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+h1{
+font-size:38px;
+}
+
+#timer{
+margin-top:15px;
+font-size:20px;
+}
+
+/* รูป */
+
+.gallery{
+margin-top:20px;
+}
+
+.gallery img{
+width:100%;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* ปุ่ม */
+
+button{
+margin-top:20px;
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+background:#ff4d6d;
+color:white;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff1e4d;
+}
+
+/* หัวใจ */
+
+.heart{
+position:absolute;
+color:white;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+<h1>💖 Happy Anniversary
+1 year 7 months 💖</h1>
+
+<p>เราเริ่มต้นกันวันที่</p>
+<h2>15 August 2024</h2>
+    <p>ถึงวันที่</p>
+<h2>15 March 2026</h2>
+
+<div id="timer"></div>
+
+<div class="gallery">
+
+</div>
+
+<button onclick="window.location.href='page2.html'">
+ไปหน้าถัดไป ➜
+</button>
+
+</div>
+
+<script>
+
+/* นับเวลา */
+
+const startDate = new Date("August 15, 2024 00:00:00").getTime();
+
+setInterval(function(){
+
+const now = new Date().getTime();
+const distance = now - startDate;
+
+const days = Math.floor(distance/(1000*60*60*24));
+const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+const seconds = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("timer").innerHTML =
+days+" วัน "+hours+" ชั่วโมง "+minutes+" นาที "+seconds+" วินาที";
+
+},1000);
+
+
+/* หัวใจลอย */
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*25+10)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+},300);
+
+</script>
+
+</body>
+</html>

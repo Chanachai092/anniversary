@@ -1,0 +1,137 @@
+body{
+margin:0;
+font-family:Arial;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+overflow:hidden;
+background:#ff758c;
+}
+
+/* พื้นหลังเคลื่อนไหว */
+
+.background{
+
+position:fixed;
+top:0;
+left:0;
+width:100vw;
+height:100vh;
+
+background:linear-gradient(270deg,#ff758c,#ff7eb3,#ff9a9e,#fad0c4);
+background-size:800% 800%;
+animation:gradientMove 15s ease infinite;
+z-index:-2;
+
+}
+
+@keyframes gradientMove{
+
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+
+}
+
+/* กล่องหลัก */
+
+.container{
+
+background:rgba(255,255,255,0.15);
+padding:40px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+text-align:center;
+width:420px;
+max-width:90%;
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+animation:fadeIn 2s;
+
+}
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+h1{
+font-size:26px;
+margin-bottom:10px;
+}
+
+h2{
+font-size:22px;
+margin:8px 0;
+}
+
+.start{
+opacity:0.9;
+}
+
+#timer{
+font-size:20px;
+margin:20px 0;
+}
+
+/* รูป */
+
+.gallery{
+margin-top:20px;
+}
+
+.photo{
+
+width:100%;
+border-radius:15px;
+display:none;
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+
+}
+
+.photo.active{
+display:block;
+}
+
+/* ข้อความ */
+
+.message{
+margin-top:20px;
+font-size:18px;
+opacity:0.9;
+}
+
+/* หัวใจลอย */
+
+.hearts span{
+
+position:absolute;
+color:white;
+font-size:20px;
+animation:float 10s linear infinite;
+
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+
+100%{
+transform:translateY(-10vh);
+opacity:0;
+}
+
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>คำอวยพรของเรา</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#ff9a9e);
+color:white;
+overflow:hidden;
+}
+
+/* หัวใจลอย */
+
+.heart{
+position:fixed;
+bottom:-50px;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* กล่อง */
+
+.card{
+background:rgba(255,255,255,0.15);
+padding:40px;
+border-radius:25px;
+text-align:center;
+backdrop-filter:blur(12px);
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+width:520px;
+animation:fadeIn 1.5s;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(40px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+/* รูป */
+
+.card img{
+width:100%;
+border-radius:18px;
+margin-bottom:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* ตัวหนังสือ */
+
+h1{
+font-size:36px;
+margin-bottom:10px;
+}
+
+p{
+font-size:18px;
+line-height:1.7;
+margin:10px 0;
+}
+
+/* ปุ่ม */
+
+.buttons{
+margin-top:25px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+margin:5px;
+background:#ff4d6d;
+color:white;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff1e4d;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+
+
+<h1>💖 สำหรับไอ้อ้วน 💖</h1>
+
+<p>
+สุขสันต์วันครบรอบนะไอ้อ้วน  
+ขอบคุณที่เข้ามาอยู่ในชีวิตกัน  
+ตั้งแต่มีเธอเข้ามา ทุกวันมันดูดีขึ้นจริง ๆ
+</p>
+
+<p>
+อาจจะมีงอนกันบ้าง ทะเลาะกันบ้าง  
+แต่สุดท้ายเราก็ยังอยู่ข้างกันตลอด  
+แค่นี้มันก็มีค่ามากแล้วสำหรับเค้า
+</p>
+
+<p>
+ขอให้เรายังอยู่ด้วยกันแบบนี้ไปเรื่อย ๆ  
+มีเรื่องให้หัวเราะด้วยกันอีกเยอะ ๆ  
+และสร้างความทรงจำดี ๆ ด้วยกันไปทุกปี
+</p>
+
+<p>
+ขอบคุณที่อยู่ข้างกันมาตลอดนะ  
+รักเหมือนเดิม เพิ่มเติมคืออยากอยู่ด้วยกันไปนาน ๆ ❤️
+</p>
+
+<div class="buttons">
+
+<button onclick="window.location.href='index.html'">
+⬅ กลับหน้าแรก
+</button>
+
+<button onclick="window.location.href='page3.html'">
+หน้าถัดไป ➜
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* สร้างหัวใจลอย */
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>

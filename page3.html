@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Forever With You</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#ff9a9e,#fad0c4);
+background-size:400% 400%;
+animation:bgMove 10s infinite alternate;
+color:white;
+overflow:hidden;
+}
+
+@keyframes bgMove{
+0%{background-position:left}
+100%{background-position:right}
+}
+
+/* การ์ด */
+
+.card{
+background:rgba(255,255,255,0.15);
+padding:40px;
+border-radius:20px;
+text-align:center;
+backdrop-filter:blur(10px);
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+width:650px;
+animation:fadeIn 2s;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+h1{
+font-size:38px;
+margin-bottom:15px;
+}
+
+p{
+font-size:18px;
+line-height:1.7;
+}
+
+/* สไลด์รูป */
+
+.slider{
+position:relative;
+width:100%;
+height:380px;
+overflow:hidden;
+border-radius:20px;
+margin-bottom:20px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#00000020;
+}
+
+.slide{
+position:absolute;
+max-width:90%;
+max-height:100%;
+object-fit:contain;
+opacity:0;
+transition:opacity 1s;
+}
+
+.slide.active{
+opacity:1;
+}
+
+/* เพลง */
+
+.music{
+margin:20px 0;
+}
+
+/* ปุ่ม */
+
+.buttons{
+margin-top:25px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+margin:6px;
+background:#ff4d6d;
+color:white;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff1e4d;
+}
+
+/* หัวใจลอย */
+
+.heart{
+position:absolute;
+color:white;
+font-size:20px;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="slider">
+
+<img class="slide active" src="images/pic1.jpg">
+<img class="slide" src="images/pic2.jpg">
+<img class="slide" src="images/pic3.jpg">
+<img class="slide" src="images/pic4.jpg">
+<img class="slide" src="images/pic5.jpg">
+
+</div>
+
+<h1>💖 Forever With You 💖</h1>
+
+<p>
+ไม่ว่าจะผ่านไปกี่วัน กี่เดือน หรือกี่ปี  
+ก็ยังอยากให้อยู่ด้วยกันแบบนี้ไปตลอด ❤️
+</p>
+
+<p>
+ทุกช่วงเวลาที่มีเธออยู่ข้างๆ ❤️ 
+คือช่วงเวลาที่ดีที่สุดในชีวิต
+</p>
+
+<div class="music">
+
+<iframe
+width="100%"
+height="250"
+src="https://www.youtube.com/embed/OYPiXBIgvJ8"
+title="YouTube video player"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+allowfullscreen>
+</iframe>
+
+</div>
+
+<div class="buttons">
+
+<button onclick="window.location.href='page2.html'">
+⬅ กลับ
+</button>
+
+<button onclick="window.location.href='page4.html'">
+➡ หน้าถัดไป
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* สไลด์รูป */
+
+const slides=document.querySelectorAll(".slide");
+let index=0;
+
+function showSlide(){
+
+slides.forEach(slide=>slide.classList.remove("active"));
+
+slides[index].classList.add("active");
+
+index++;
+
+if(index>=slides.length){
+index=0;
+}
+
+}
+
+setInterval(showSlide,4000);
+
+/* หัวใจลอย */
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(Math.random()*20+10)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+},300);
+
+</script>
+
+</body>
+</html>
